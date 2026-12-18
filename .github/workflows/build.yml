@@ -1,0 +1,92 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Logic tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run core tests
+        run: node source/tests/core.test.js
+
+  build:
+    name: Build
+    runs-on: windows-latest
+    needs: test
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build
+        shell: pwsh
+        run: |
+          $publish = Join-Path $env:RUNNER_TEMP 'rt-publish'
+          dotnet publish source/src/ReportTrainer.csproj -c Release -r win-x64 --self-contained false `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=false `
+            -p:DebugType=None `
+            --nologo -o $publish
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed with exit code $LASTEXITCODE" }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item (Join-Path $publish 'ReportTrainer.exe') dist
+          $loader = Join-Path $publish 'WebView2Loader.dll'
+          if (-not (Test-Path $loader)) {
+            $loader = Join-Path $publish 'runtimes/win-x64/native/WebView2Loader.dll'
+          }
+          if (-not (Test-Path $loader)) { throw 'WebView2Loader.dll was not produced by dotnet publish' }
+          Copy-Item $loader dist
+
+      - name: Host tests
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'hosttest.json'
+          ./dist/ReportTrainer.exe --host-test --user-data (Join-Path $env:RUNNER_TEMP 'rt-host') --host-test-out $out
+          if ($LASTEXITCODE -ne 0) { throw "Host tests failed (exit $LASTEXITCODE)" }
+
+      - name: Pack release archive
+        shell: pwsh
+        run: |
+          $stage = Join-Path $env:RUNNER_TEMP 'rt-release'
+          $avatars = Join-Path $stage 'UserData/Content/Avatars'
+          New-Item -ItemType Directory -Force $avatars | Out-Null
+          Copy-Item dist/ReportTrainer.exe $stage
+          Copy-Item dist/WebView2Loader.dll $stage
+          Copy-Item source/assets/default_standard_pools.toml (Join-Path $stage 'UserData/Content/standard_pools.toml')
+          $avatarFiles = @(Get-ChildItem source/assets/avatars -File)
+          if ($avatarFiles.Count -eq 0) { throw 'source/assets/avatars is empty' }
+          foreach ($avatar in $avatarFiles) {
+            Copy-Item $avatar.FullName $avatars
+          }
+          if (Test-Path ReportTrainer-release.zip) { Remove-Item ReportTrainer-release.zip -Force }
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath ReportTrainer-release.zip -CompressionLevel Optimal
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReportTrainer
+          path: ReportTrainer-release.zip
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ReportTrainer-release.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
