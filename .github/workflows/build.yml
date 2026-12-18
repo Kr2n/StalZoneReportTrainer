@@ -56,8 +56,16 @@ jobs:
         shell: pwsh
         run: |
           $out = Join-Path $env:RUNNER_TEMP 'hosttest.json'
-          ./dist/ReportTrainer.exe --host-test --user-data (Join-Path $env:RUNNER_TEMP 'rt-host') --host-test-out $out
-          if ($LASTEXITCODE -ne 0) { throw "Host tests failed (exit $LASTEXITCODE)" }
+          $userData = Join-Path $env:RUNNER_TEMP 'rt-host'
+          ./dist/ReportTrainer.exe --host-test --user-data $userData --host-test-out $out
+          $code = $LASTEXITCODE
+          $log = [System.IO.Path]::ChangeExtension($out, '.log')
+          if (Test-Path $log) {
+            Get-Content $log -Raw | Write-Host
+            Get-Content $log | Where-Object { $_ -match '^FAIL' } | ForEach-Object { Write-Host "::error::$_" }
+          }
+          if (Test-Path $out) { Get-Content $out -Raw | Write-Host }
+          if ($code -ne 0) { throw "Host tests failed (exit $code)" }
 
       - name: Pack release archive
         shell: pwsh
