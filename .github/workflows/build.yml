@@ -57,8 +57,9 @@ jobs:
         run: |
           $out = Join-Path $env:RUNNER_TEMP 'hosttest.json'
           $userData = Join-Path $env:RUNNER_TEMP 'rt-host'
-          ./dist/ReportTrainer.exe --host-test --user-data $userData --host-test-out $out
-          $code = $LASTEXITCODE
+          $exe = (Resolve-Path 'dist/ReportTrainer.exe').Path
+          $proc = Start-Process -FilePath $exe -ArgumentList @('--host-test', '--user-data', $userData, '--host-test-out', $out) -PassThru -Wait
+          $code = $proc.ExitCode
           $log = [System.IO.Path]::ChangeExtension($out, '.log')
           if (Test-Path $log) {
             Get-Content $log -Raw | Write-Host
