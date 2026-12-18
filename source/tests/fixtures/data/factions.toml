@@ -1,0 +1,15 @@
+[[items]]
+name = "Covenant"
+icon = "cross"
+
+[[items]]
+name = "Frontier"
+icon = "triangle"
+
+[[items]]
+name = "Mercenaries"
+icon = "shield"
+
+[[items]]
+name = "Bandits"
+icon = "skull"

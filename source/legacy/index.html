@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StalZone Report Trainer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="jszip.min.js"></script>
+</head>
+<body>
+  <div id="game-container">
+    <div id="wallpaper-overlay"></div>
+    <div id="vignette-overlay"></div>
+
+    <!-- 1. MAIN MENU -->
+    <div id="screen-menu" class="screen active">
+      <div class="menu-title-block">
+        <h1 class="game-logo">STALZONE REPORT TRAINER</h1>
+        <p id="menu-tagline" class="menu-tagline">тренировка жалоб на скорость</p>
+      </div>
+      <div class="menu-layout">
+        <div class="panel menu-panel panel-corners">
+          <div class="panel-header">Главное меню</div>
+          <div class="panel-content">
+            <button class="btn-menu" onclick="Game.startTraining('basic')">Базовая тренировка</button>
+            <button class="btn-menu" onclick="UI.showScreen('custom-runs')">Кастомные спидраны</button>
+            <button class="btn-menu" onclick="UI.showScreen('settings')">Настройки</button>
+            <button class="btn-menu btn-exit" onclick="Game.exitApp()">Выход</button>
+          </div>
+        </div>
+        <div class="panel info-panel panel-corners opacity-low">
+          <div class="panel-header">Профиль и результаты</div>
+          <div class="panel-content">
+            <div class="profile-summary">
+              <div class="profile-stat-box">
+                <span class="muted font-sm">Всего попыток</span>
+                <span id="profile-total-attempts" class="font-lg font-bold">0</span>
+              </div>
+              <div class="profile-stat-box">
+                <span class="muted font-sm">Успешных</span>
+                <span id="profile-successful-attempts" class="font-lg font-bold green-text">0</span>
+              </div>
+              <div class="profile-stat-box">
+                <span class="muted font-sm">Лучшее время</span>
+                <span id="profile-best-time" class="font-lg font-bold green-text">-</span>
+              </div>
+            </div>
+            <div class="profile-recent">
+              <h3 class="font-md">Последние попытки</h3>
+              <div class="attempts-list-wrapper">
+                <ul id="menu-attempts-list" class="attempts-list">
+                  <li class="muted text-center" style="font-size:11px;padding:25px;border:1px dashed var(--color-line)">Пока нет сыгранных тренировок.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. CUSTOM SPEEDRUNS -->
+    <div id="screen-custom-runs" class="screen">
+      <div class="menu-title-block">
+        <h1 class="game-logo">КАСТОМНЫЕ СПИДРАНЫ</h1>
+        <p class="menu-tagline">выберите ран или создайте новый</p>
+      </div>
+      <div class="menu-layout">
+        <div class="panel menu-panel panel-corners">
+          <div class="panel-header">Список кастомных ранов</div>
+          <div class="panel-content scrollable" style="max-height:380px;">
+            <ul id="custom-runs-list" class="custom-modes-list"></ul>
+          </div>
+        </div>
+        <div class="panel info-panel panel-corners">
+          <div class="panel-header">Создание нового рана</div>
+          <div class="panel-content scrollable" style="max-height:380px;">
+            <div class="custom-mode-form border-none">
+              <div class="form-row">
+                <div class="form-col">
+                  <label for="new-run-name">Название режима</label>
+                  <input type="text" id="new-run-name" class="modal-textarea" style="height:34px;" placeholder="Например: Аим Скороход">
+                </div>
+                <div class="form-col" style="max-width:100px;">
+                  <label for="new-run-countdown">Отсчет (сек)</label>
+                  <input type="number" id="new-run-countdown" class="modal-textarea" style="height:34px;" min="1" max="10" value="3">
+                </div>
+              </div>
+              <div class="form-row">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="new-run-require-block">
+                  <span class="custom-checkbox"></span>
+                  Требовать блокировку игрока
+                </label>
+              </div>
+              <div class="form-row flex-col">
+                <label style="font-size:11px;margin-bottom:4px;">Разрешенные причины жалоб:</label>
+                <div id="new-run-reasons-checklist" class="reasons-checklist" style="max-height:140px;"></div>
+              </div>
+              <button class="btn-menu w-auto font-md" style="margin-top:10px;" onclick="CustomRuns.create()">Создать и добавить ран</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="settings-actions" style="margin-top:20px;">
+        <button class="btn-menu w-auto" onclick="UI.showScreen('menu')">Назад</button>
+      </div>
+    </div>
+
+    <!-- 3. COUNTDOWN -->
+    <div id="screen-countdown" class="screen">
+      <div class="countdown-wrap">
+        <div id="countdown-number" class="countdown-number">3</div>
+        <div class="countdown-text">Приготовьтесь открыть жалобу</div>
+      </div>
+    </div>
+
+    <!-- 4. DEATH SCREEN -->
+    <div id="screen-death" class="screen">
+      <div id="hud-timer" class="hud-timer red-text">0:000</div>
+      <div class="death-layout panel-corners">
+        <div class="death-header">
+          <div class="death-skull-icon">
+            <svg viewBox="0 0 512 512" fill="currentColor">
+              <path d="M256 0C167.6 0 96 71.6 96 160c0 62.4 35.6 116.3 87.7 143.1L160 416c0 17.7 14.3 32 32 32h128c17.7 0 32-14.3 32-32l-23.7-112.9C380.4 276.3 412 222.4 412 160 412 71.6 340.4 0 256 0zm-56 160c-13.3 0-24-10.7-24-24 0-30.9 25.1-56 56-56 13.3 0 24 10.7 24 24s-10.7 24-24 24c-13.3 0-24 10.7-24 24 0 13.3-10.7 24-24 24zm64 288v48c0 8.8-7.2 16-16 16h-32c-8.8 0-16-7.2-16-16v-48h64zm96-312c0-13.3-10.7-24-24-24s-24 10.7-24 24c0 13.3-10.7 24-24 24s-24-10.7-24-24c0-30.9 25.1-56 56-56 13.3 0 24 10.7 24 24 0 13.3 10.7 24 24 24zM240 448h32v48h-32v-48z"/>
+            </svg>
+          </div>
+          <div class="death-summary-text">
+            <div id="death-log-line" class="death-log-line">15:35 Вы погибли от игрока [The Blue Oyster] ElGabiGamer</div>
+            <div id="death-cause" class="death-cause-text red-text">Head wound</div>
+          </div>
+        </div>
+        <div class="death-main-content">
+          <div class="opponent-profile-box">
+            <div class="opponent-label">Opponent</div>
+            <div class="opponent-main-panel">
+              <div class="faction-and-name">
+                <div class="faction-logo-container">
+                  <svg id="faction-logo-svg" viewBox="0 0 100 100" fill="currentColor">
+                    <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="6" fill="none"/>
+                    <path d="M50 15 v70 M15 50 h70" stroke="currentColor" stroke-width="6"/>
+                    <circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="4"/>
+                  </svg>
+                </div>
+                <div class="name-info-block">
+                  <div id="opponent-faction-text" class="faction-text muted">Covenant</div>
+                  <div class="name-copy-wrap">
+                    <span id="opponent-name-text" class="player-name">ElGabiGamer</span>
+                    <button class="btn-copy" onclick="Game.copyOpponentName()" title="Копировать имя">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="hp-shield-bars">
+                <div class="bar-container hp-bar"><div class="bar-fill" style="width:100%"></div></div>
+                <div class="bar-container shield-bar"><div class="bar-fill" style="width:60%"></div></div>
+              </div>
+              <div class="boosts-grid">
+                <div class="boost-slot"><div class="boost-icon blue-bottle"></div></div>
+                <div class="boost-slot"><div class="boost-icon green-can"></div></div>
+                <div class="boost-slot"><div class="boost-icon bandage"></div></div>
+                <div class="boost-slot"><div class="boost-icon injector"></div></div>
+              </div>
+              <div class="gear-list">
+                <div class="gear-item"><span class="gear-icon">&#x1F6E1;</span><span id="gear-suit" class="red-text">Worn Centurion | +10</span></div>
+                <div class="gear-item"><span class="gear-icon">&#x1F52B;</span><span id="gear-weapon" class="red-text">FN F2000 Tactical | +12</span></div>
+                <div class="gear-item"><span class="gear-icon">&#x1F392;</span><span id="gear-container" class="red-text">Hive Container</span></div>
+              </div>
+              <div class="divider"></div>
+              <div class="contributed-row"><span class="muted">Contributed:</span><span>-</span></div>
+              <div class="divider"></div>
+              <div class="stats-and-map-grid">
+                <div class="numerical-stats">
+                  <div class="sub-stat-box"><span class="stat-title muted">Total damage</span><span class="stat-value">100% - 101</span></div>
+                  <div class="sub-stat-box"><span class="stat-title muted">Hits</span><span class="stat-value hits-row"><span class="hit-icon">&#x1F464;</span> 4 / <span class="hit-icon red-text">&#x1F464;</span> 2 / <span class="hit-icon">&#x1F464;</span> 1</span></div>
+                  <div class="sub-stat-box"><span class="stat-title muted">Distance</span><span class="stat-value">6.3 meters</span></div>
+                  <div class="sub-stat-box"><span class="stat-title muted">Plate effectiveness</span><span class="stat-value">2 - 17</span></div>
+                </div>
+                <div class="minimap-box">
+                  <svg viewBox="0 0 100 100" class="radar-svg">
+                    <circle cx="50" cy="50" r="45" stroke="#4a4441" stroke-width="1" fill="none"/>
+                    <circle cx="50" cy="50" r="30" stroke="#4a4441" stroke-width="1" stroke-dasharray="2" fill="none"/>
+                    <circle cx="50" cy="50" r="15" stroke="#4a4441" stroke-width="1" fill="none"/>
+                    <line x1="50" y1="5" x2="50" y2="95" stroke="#4a4441" stroke-width="0.5"/>
+                    <line x1="5" y1="50" x2="95" y2="50" stroke="#4a4441" stroke-width="0.5"/>
+                    <text x="50" y="12" class="radar-text" text-anchor="middle">N</text>
+                    <text x="88" y="53" class="radar-text" text-anchor="middle">E</text>
+                    <text x="50" y="93" class="radar-text" text-anchor="middle">S</text>
+                    <text x="12" y="53" class="radar-text" text-anchor="middle">W</text>
+                    <path d="M50 50 L18 18 A 45 45 0 0 1 50 5 Z" fill="rgba(239,74,89,0.3)" stroke="rgba(239,74,89,0.8)" stroke-width="1.5"/>
+                  </svg>
+                </div>
+              </div>
+              <button class="btn-fight-details">Fight details</button>
+            </div>
+          </div>
+          <div class="avatar-preview-box">
+            <div id="opponent-avatar-container" class="avatar-container">
+              <img id="avatar-img-element" class="avatar-img-element" src="Avatars/default_avatar.png" alt="Opponent Avatar">
+            </div>
+          </div>
+        </div>
+        <div class="death-bottom-bar">
+          <button class="btn-hud btn-corners btn-report" onclick="Report.openModal()">Сообщить о запрещённом ПО</button>
+          <div class="dropdown-wrap btn-corners">
+            <select id="location-dropdown" class="hud-dropdown">
+              <option value="hq">[Штаб]</option>
+              <option value="save_point">[Точка сохранения]</option>
+            </select>
+            <div class="dropdown-arrow">&#x25BC;</div>
+          </div>
+          <button id="btn-respawn" class="btn-respawn disabled" onclick="Game.finishAttempt()" disabled>
+            <span class="pulse-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </span>
+            <span id="respawn-btn-text">Ждите 9 секунд</span>
+          </button>
+        </div>
+      </div>
+      <div class="hud-exit-footer">
+        <span class="respawn-auto-hint" id="respawn-auto-hint" style="display:none;">Через 9 с Вы автоматически возродитесь на выбранной точке</span>
+        <button class="btn-menu-exit btn-corners" onclick="UI.showScreen('menu')">
+          <span class="key-hint">Esc</span> ВЫХОД
+        </button>
+      </div>
+    </div>
+
+    <!-- 5. REPORT MODAL -->
+    <div id="modal-report" class="modal-overlay">
+      <div class="modal-box panel-corners">
+        <div class="modal-header">
+          <span>Жалоба на запрещённое ПО у игрока <span id="report-modal-player-name">Iceknightdm</span></span>
+          <button class="modal-close" onclick="Report.closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p class="warning-text muted">Если Вы не уверены, что этот игрок использует запрещённое ПО, пожалуйста, не используйте эту функцию.</p>
+          <p class="warning-text muted">Все жалобы проверяются в ручном режиме. Основанием для блокировки является нарушение игроком лицензионного соглашения и/или правил игры, а не количество поступивших на него жалоб.</p>
+          <p class="warning-text muted">Множество беспочвенных жалоб сильно снижает скорость выявления нарушений.</p>
+          <div class="form-group dropdown-field-wrap">
+            <select id="report-reason-select" class="modal-select" onchange="Report.validateForm()">
+              <option value="" disabled selected hidden>Выберите причину...</option>
+            </select>
+            <div class="select-arrow">&#x25BC;</div>
+          </div>
+          <div class="form-group textarea-wrap">
+            <textarea id="report-description" class="modal-textarea" maxlength="250" placeholder="Опишите допущенное нарушение" oninput="Report.updateCharCounter()"></textarea>
+            <span id="char-counter" class="char-counter">250</span>
+          </div>
+          <label class="checkbox-container" id="report-block-container">
+            <input type="checkbox" id="block-player-checkbox" onchange="Report.validateForm()">
+            <span class="custom-checkbox"></span>
+            Заблокировать игрока <span id="report-block-player-name">Iceknightdm</span>
+          </label>
+          <div class="modal-actions">
+            <button id="btn-submit-report" class="btn-modal btn-submit disabled" onclick="Report.submit()" disabled>Отправить жалобу</button>
+            <button class="btn-modal btn-cancel" onclick="Report.closeModal()">Отменить</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a href="#" class="guide-link" onclick="alert('Руководство по жалобам откроется в новой вкладке...'); return false;">Ознакомиться с руководством по жалобам &#x2197;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. SENT MODAL -->
+    <div id="modal-sent" class="modal-overlay">
+      <div class="modal-box small-modal panel-corners">
+        <div class="modal-header">
+          <span>Жалоба отправлена</span>
+          <button class="modal-close" onclick="Report.closeSentModal()">&times;</button>
+        </div>
+        <div class="modal-body text-center">
+          <p class="muted pad-v">Благодарим вас за предоставленную информацию.<br>Жалоба отправлена администрации на рассмотрение.</p>
+          <button class="btn-modal btn-submit btn-center" onclick="Report.closeSentModal()">Продолжить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. RESULT SCREEN -->
+    <div id="screen-result" class="screen">
+      <div class="panel result-panel panel-corners">
+        <div class="panel-header text-center">Итог попытки</div>
+        <div class="panel-content text-center">
+          <div id="result-time" class="result-time red-text">0:000</div>
+          <div id="result-status" class="result-status-text">Задание не выполнено</div>
+          <div id="result-reason" class="result-details-text muted">Причина: -</div>
+          <div class="result-actions">
+            <button class="btn-menu" id="btn-retry-training">Повторить</button>
+            <button class="btn-menu" onclick="UI.showScreen('menu')">В меню</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. SETTINGS SCREEN -->
+    <div id="screen-settings" class="screen">
+      <div class="panel settings-panel panel-corners">
+        <div class="panel-header">Настройки</div>
+        <div class="panel-content" style="padding:0;">
+          <!-- Settings Tabs -->
+          <div class="settings-tabs">
+            <button class="settings-tab active" data-tab="general" onclick="Settings.switchTab('general')">Общие</button>
+            <button class="settings-tab" data-tab="appearance" onclick="Settings.switchTab('appearance')">Внешний вид</button>
+            <button class="settings-tab" data-tab="sound" onclick="Settings.switchTab('sound')">Звук</button>
+            <button class="settings-tab" data-tab="modes" onclick="Settings.switchTab('modes')">Спидраны</button>
+            <button class="settings-tab" data-tab="opponents" onclick="Settings.switchTab('opponents')">Противники</button>
+            <button class="settings-tab" data-tab="data" onclick="Settings.switchTab('data')">Данные</button>
+          </div>
+
+          <div class="settings-tab-panels">
+            <!-- TAB: GENERAL -->
+            <div id="tab-general" class="settings-tab-panel active">
+              <div class="settings-form">
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <span class="font-lg">Архив с данными игры:</span>
+                    <p class="muted font-sm" id="load-status">Статус: Нет загруженных данных</p>
+                  </div>
+                  <div class="setting-controls">
+                    <label class="btn-menu w-auto text-center" for="data-zip-input" style="display:inline-block;cursor:pointer;text-align:center;">Загрузить данные игры (.zip)</label>
+                    <input type="file" id="data-zip-input" accept=".zip" style="display:none;">
+                  </div>
+                </div>
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <span class="font-lg">Отсчёт перед стартом (Базовый):</span>
+                    <p class="muted font-sm">Длительность таймера перед началом базовой тренировки</p>
+                  </div>
+                  <div class="setting-controls">
+                    <button class="btn-control" onclick="Settings.adjustCountdown(-1)">-</button>
+                    <span id="settings-countdown-value" class="control-value">3 сек.</span>
+                    <button class="btn-control" onclick="Settings.adjustCountdown(1)">+</button>
+                  </div>
+                </div>
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <span class="font-lg">Позиция таймера:</span>
+                    <p class="muted font-sm">Расположение секундомера во время тренировки</p>
+                  </div>
+                  <div class="setting-controls">
+                    <button class="btn-menu w-auto" onclick="Settings.toggleTimerPosition()">Сменить позицию</button>
+                    <span id="settings-timer-pos-name" class="control-value">правый верх</span>
+                  </div>
+                </div>
+                <div class="setting-item border-none">
+                  <div class="setting-info">
+                    <span class="font-lg">Сброс статистики:</span>
+                    <p class="muted font-sm">Удалить все записи о попытках и сбросить лучшее время</p>
+                  </div>
+                  <div class="setting-controls">
+                    <button class="btn-menu btn-exit w-auto" onclick="Profile.resetStats()">Сбросить статистику</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB: APPEARANCE -->
+            <div id="tab-appearance" class="settings-tab-panel">
+              <div class="settings-form">
+                <div class="theme-management-row">
+                  <div class="theme-selector-wrap">
+                    <label for="theme-selector" class="font-sm muted">Тема:</label>
+                    <select id="theme-selector" class="modal-select" style="height:32px;padding:0 10px;min-width:180px;">
+                      <option value="__dark">Стандартная (Тёмная)</option>
+                      <option value="__light">Светлая</option>
+                    </select>
+                  </div>
+                  <div class="theme-actions-wrap">
+                    <button class="btn-menu w-auto font-sm" onclick="Theme.resetToDefault()">Сбросить (Тёмная)</button>
+                    <button class="btn-menu w-auto font-sm" onclick="Theme.saveCurrent()">Сохранить текущую</button>
+                    <button class="btn-menu btn-exit w-auto font-sm" onclick="Theme.deleteSelected()">Удалить тему</button>
+                  </div>
+                </div>
+                <div class="theme-colors-grid">
+                  <div class="color-picker-item"><label for="color-bg-dark">Фон страницы</label><input type="color" id="color-bg-dark" onchange="Theme.updateColor('--color-bg-dark', this.value)"></div>
+                  <div class="color-picker-item"><label for="color-panel">Фон панелей</label><input type="color" id="color-panel" onchange="Theme.updateColor('--color-panel', this.value)"></div>
+                  <div class="color-picker-item"><label for="color-panel-header">Шапки панелей</label><input type="color" id="color-panel-header" onchange="Theme.updateColor('--color-panel-header', this.value)"></div>
+                  <div class="color-picker-item"><label for="color-button">Цвет кнопок</label><input type="color" id="color-button" onchange="Theme.updateColor('--color-button', this.value)"></div>
+                  <div class="color-picker-item"><label for="color-button-hover">Кнопки при наведении</label><input type="color" id="color-button-hover" onchange="Theme.updateColor('--color-button-hover', this.value)"></div>
+                  <div class="color-picker-item"><label for="color-text-normal">Основной текст</label><input type="color" id="color-text-normal" onchange="Theme.updateColor('--color-text-normal', this.value)"></div>
+                  <div class="color-picker-item"><label for="color-text-muted">Приглушенный текст</label><input type="color" id="color-text-muted" onchange="Theme.updateColor('--color-text-muted', this.value)"></div>
+                  <div class="color-picker-item"><label for="color-accent-red">Красный акцент</label><input type="color" id="color-accent-red" onchange="Theme.updateColor('--color-accent-red', this.value)"></div>
+                  <div class="color-picker-item"><label for="color-accent-green">Зеленый акцент</label><input type="color" id="color-accent-green" onchange="Theme.updateColor('--color-accent-green', this.value)"></div>
+                  <div class="color-picker-item"><label for="color-accent-cyan">Голубой акцент</label><input type="color" id="color-accent-cyan" onchange="Theme.updateColor('--color-accent-cyan', this.value)"></div>
+                  <div class="color-picker-item"><label for="color-line">Цвет линий/границ</label><input type="color" id="color-line" onchange="Theme.updateColor('--color-line', this.value)"></div>
+                </div>
+                <div class="theme-export-row">
+                  <button class="btn-menu w-auto font-sm text-center" onclick="Settings.exportSettings()">Экспорт настроек (settings.json)</button>
+                  <label class="btn-menu w-auto font-sm text-center" for="import-settings-input" style="display:inline-block;cursor:pointer;">Импорт настроек</label>
+                  <input type="file" id="import-settings-input" accept=".json" style="display:none;">
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB: SOUND -->
+            <div id="tab-sound" class="settings-tab-panel">
+              <div class="settings-form">
+                <div class="soundpack-management-row">
+                  <div class="theme-selector-wrap" style="flex:1;min-width:200px;">
+                    <label for="soundpack-selector" class="font-sm muted">Текущий пак:</label>
+                    <select id="soundpack-selector" class="modal-select" style="height:32px;padding:0 10px;width:100%;">
+                      <option value="__default">Стандартный пак звуков</option>
+                    </select>
+                  </div>
+                  <div class="theme-actions-wrap">
+                    <label class="btn-menu w-auto font-sm text-center" for="import-soundpack-input" style="display:inline-block;cursor:pointer;">Загрузить пак (.zip)</label>
+                    <input type="file" id="import-soundpack-input" accept=".zip" style="display:none;">
+                    <button class="btn-menu btn-exit w-auto font-sm" onclick="Sound.deleteSelectedPack()">Удалить пак</button>
+                  </div>
+                </div>
+                <div class="volume-sliders-wrap">
+                  <div class="volume-item"><label for="vol-btn" class="font-sm">Нажатие кнопок</label><input type="range" id="vol-btn" min="0" max="1" step="0.05" value="1" style="width:150px;"></div>
+                  <div class="volume-item"><label for="vol-spawn" class="font-sm">Появление противника</label><input type="range" id="vol-spawn" min="0" max="1" step="0.05" value="1" style="width:150px;"></div>
+                  <div class="volume-item"><label for="vol-report" class="font-sm">Успешный репорт</label><input type="range" id="vol-report" min="0" max="1" step="0.05" value="1" style="width:150px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB: MODES (Custom Runs) -->
+            <div id="tab-modes" class="settings-tab-panel">
+              <div class="settings-form">
+                <div class="setting-group-title">Создание кастомного спидрана</div>
+                <div class="custom-mode-form border-none" style="background:transparent;padding:0;margin:0;">
+                  <div class="form-row">
+                    <div class="form-col">
+                      <label for="new-run-name-tab">Название режима</label>
+                      <input type="text" id="new-run-name-tab" class="modal-textarea" style="height:34px;" placeholder="Например: Аим Скороход">
+                    </div>
+                    <div class="form-col" style="max-width:100px;">
+                      <label for="new-run-countdown-tab">Отсчет (сек)</label>
+                      <input type="number" id="new-run-countdown-tab" class="modal-textarea" style="height:34px;" min="1" max="10" value="3">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <label class="checkbox-container">
+                      <input type="checkbox" id="new-run-require-block-tab">
+                      <span class="custom-checkbox"></span>
+                      Требовать блокировку игрока
+                    </label>
+                  </div>
+                  <div class="form-row flex-col">
+                    <label style="font-size:11px;margin-bottom:4px;">Разрешенные причины жалоб:</label>
+                    <div id="new-run-reasons-checklist-tab" class="reasons-checklist" style="max-height:140px;"></div>
+                  </div>
+                  <button class="btn-menu w-auto font-md" style="margin-top:10px;" onclick="CustomRuns.createFromSettings()">Создать и добавить ран</button>
+                </div>
+                <div class="setting-group-title">Существующие спидраны</div>
+                <div class="custom-modes-list-wrap">
+                  <ul id="settings-custom-runs-list" class="custom-modes-list"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB: OPPONENTS -->
+            <div id="tab-opponents" class="settings-tab-panel">
+              <div class="settings-form">
+                <div class="setting-group-title">Создание кастомного противника</div>
+                <div class="custom-opponent-form panel-corners">
+                  <div class="form-row">
+                    <div class="form-col">
+                      <label for="new-opp-name">Имя противника</label>
+                      <input type="text" id="new-opp-name" class="modal-textarea" style="height:34px;" placeholder="Например: ArchiveBoss">
+                    </div>
+                    <div class="form-col">
+                      <label for="new-opp-faction">Фракция</label>
+                      <select id="new-opp-faction" class="modal-select" style="height:34px;padding:0 10px;">
+                        <option value="Covenant">Covenant</option>
+                        <option value="Mercenaries">Mercenaries</option>
+                        <option value="Frontier">Frontier</option>
+                        <option value="Stalkers">Stalkers</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-col">
+                      <label for="new-opp-suit">Название костюма</label>
+                      <input type="text" id="new-opp-suit" class="modal-textarea" style="height:34px;" value="Ceramic Wanderer">
+                    </div>
+                    <div class="form-col" style="max-width:100px;">
+                      <label for="new-opp-suit-level">Заточка (0-15)</label>
+                      <input type="number" id="new-opp-suit-level" class="modal-textarea" style="height:34px;" min="0" max="15" value="12">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-col">
+                      <label for="new-opp-weapon">Название оружия</label>
+                      <input type="text" id="new-opp-weapon" class="modal-textarea" style="height:34px;" value="HK XM8">
+                    </div>
+                    <div class="form-col" style="max-width:100px;">
+                      <label for="new-opp-weapon-level">Заточка (0-15)</label>
+                      <input type="number" id="new-opp-weapon-level" class="modal-textarea" style="height:34px;" min="0" max="15" value="9">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-col">
+                      <label for="new-opp-container">Контейнер</label>
+                      <input type="text" id="new-opp-container" class="modal-textarea" style="height:34px;" value="Lunchbox Container">
+                    </div>
+                    <div class="form-col">
+                      <label for="new-opp-cause">Причина смерти</label>
+                      <select id="new-opp-cause" class="modal-select" style="height:34px;padding:0 10px;">
+                        <option value="Head wound">Head wound</option>
+                        <option value="Torso trauma">Torso trauma</option>
+                        <option value="Leg fracture">Leg fracture</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row flex-col">
+                    <label style="font-size:11px;margin-bottom:4px;">Баффы (выберите ровно 4):</label>
+                    <div id="new-opp-buffs-checklist" class="reasons-checklist" style="max-height:100px;"></div>
+                  </div>
+                  <div class="form-row flex-col">
+                    <label for="new-opp-avatar-file" style="font-size:11px;margin-bottom:4px;">Изображение аватара (.png, .webp):</label>
+                    <input type="file" id="new-opp-avatar-file" accept="image/png, image/webp" class="modal-textarea" style="height:44px;padding:10px;">
+                  </div>
+                  <button class="btn-menu w-auto font-md" style="margin-top:10px;" onclick="Opponents.create()">Создать и скачать противника (.zip)</button>
+                </div>
+                <div class="setting-group-title">Загруженные кастомные противники</div>
+                <div class="custom-opponents-list-wrap">
+                  <ul id="settings-custom-opponents-list" class="custom-opponents-list"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB: DATA -->
+            <div id="tab-data" class="settings-tab-panel">
+              <div class="settings-form">
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <span class="font-lg">Экспорт настроек:</span>
+                    <p class="muted font-sm">Сохранить все настройки, темы и режимы в JSON-файл</p>
+                  </div>
+                  <div class="setting-controls">
+                    <button class="btn-menu w-auto" onclick="Settings.exportSettings()">Экспортировать</button>
+                  </div>
+                </div>
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <span class="font-lg">Импорт настроек:</span>
+                    <p class="muted font-sm">Загрузить настройки из ранее сохранённого JSON-файла</p>
+                  </div>
+                  <div class="setting-controls">
+                    <label class="btn-menu w-auto text-center" for="import-settings-input-data" style="display:inline-block;cursor:pointer;text-align:center;">Импортировать</label>
+                    <input type="file" id="import-settings-input-data" accept=".json" style="display:none;">
+                  </div>
+                </div>
+                <div class="setting-item">
+                  <div class="setting-info">
+                    <span class="font-lg">Загрузить данные игры:</span>
+                    <p class="muted font-sm">Импортировать архив с TOML-списками, обоями и аватарами</p>
+                  </div>
+                  <div class="setting-controls">
+                    <label class="btn-menu w-auto text-center" for="data-zip-input-data" style="display:inline-block;cursor:pointer;text-align:center;">Загрузить .zip</label>
+                    <input type="file" id="data-zip-input-data" accept=".zip" style="display:none;">
+                  </div>
+                </div>
+                <div class="setting-item border-none">
+                  <div class="setting-info">
+                    <span class="font-lg">Очистить все данные:</span>
+                    <p class="muted font-sm">Удалить IndexedDB, localStorage и сбросить всё до заводских настроек</p>
+                  </div>
+                  <div class="setting-controls">
+                    <button class="btn-menu btn-exit w-auto" onclick="Settings.factoryReset()">Сбросить всё</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-actions">
+            <button class="btn-menu w-auto" onclick="UI.showScreen('menu')">Назад</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

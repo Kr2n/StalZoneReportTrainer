@@ -1,0 +1,2954 @@
+names = ["SaneLabsEnjoyer", "DJ_XoJLOKOCT", "walknotset", "Bollson", "nbts", "Deus", "Vouna", "EugenFox", "ЯНеСчастлив", "Dprssd", "ZIV", "Лёха_Дырявый", "Лёха_Добрявый", "Clownado", "ТеперьЯСчастлив", "АНТИМОЗГ2077", "Skylovichok", "ilmater", "BigBlackBollsHD", "KazNA", "Пиво", "СветлоеНефильтрованное", "HappySkuf"]
+factions = ["Сталкеры", "Бандиты", "Заря", "Рубеж", "Завет", "Наёмники"]
+containers = [
+  { name = "ZIVCAS ArcticSafe-6", quality = "Мастер" },
+  { name = "Контейнер «Берлога-4»", quality = "Новичок" },
+  { name = "Контейнер «Берлога-4У»", quality = "Сталкер" },
+  { name = "Контейнер «Берлога-5»", quality = "Сталкер" },
+  { name = "Контейнер «Берлога-5У»", quality = "Ветеран" },
+  { name = "Контейнер «Берлога-6»", quality = "Мастер" },
+  { name = "Контейнер «Бидон-У»", quality = "Сталкер" },
+  { name = "Контейнер «Бидон»", quality = "Новичок" },
+  { name = "Контейнер «Бочонок»", quality = "Мастер" },
+  { name = "Контейнер «Вязанка»", quality = "Мастер" },
+  { name = "Контейнер «Добытчик»", quality = "Ветеран" },
+  { name = "Контейнер «Дубак»", quality = "Мастер" },
+  { name = "Контейнер «ИУ-2»", quality = "Ветеран" },
+  { name = "Контейнер «Кега-УЭ»", quality = "Ветеран" },
+  { name = "Контейнер «Кега»", quality = "Сталкер" },
+  { name = "Контейнер «КЗС-1»", quality = "Отмычка" },
+  { name = "Контейнер «КЗС-1У»", quality = "Отмычка" },
+  { name = "Контейнер «КЗС-2»", quality = "Новичок" },
+  { name = "Контейнер «КЗС-2У»", quality = "Сталкер" },
+  { name = "Контейнер «КЗС-М»", quality = "Сталкер" },
+  { name = "Контейнер «КЗС-МУ»", quality = "Ветеран" },
+  { name = "Контейнер «Кокон-У»", quality = "Сталкер" },
+  { name = "Контейнер «Кокон»", quality = "Новичок" },
+  { name = "Контейнер «Колотун»", quality = "Ветеран" },
+  { name = "Контейнер «КРАБ-6»", quality = "Мастер" },
+  { name = "Контейнер «КСМ»", quality = "Мастер" },
+  { name = "Контейнер «Овертон»", quality = "Мастер" },
+  { name = "Контейнер «Сота-У»", quality = "Ветеран" },
+  { name = "Контейнер «Сота»", quality = "Сталкер" },
+  { name = "Контейнер «Улей»", quality = "Мастер" },
+  { name = "Контейнер «Холодильник»", quality = "Ветеран" },
+  { name = "Контейнер «Холодок»", quality = "Сталкер" },
+]
+buffs = [
+  { name = "«Алкобык»", quality = "Мастер" },
+  { name = "«Астрикцин»", quality = "Ветеран" },
+  { name = "«Биозаплатка»", quality = "Мастер" },
+  { name = "«Веселый лимонад»", quality = "Ветеран" },
+  { name = "«Гемостат»", quality = "Отмычка" },
+  { name = "«Озверин»", quality = "Ветеран" },
+  { name = "«Радость туриста»", quality = "Сталкер" },
+  { name = "«Рассол»", quality = "Ветеран" },
+  { name = "«Субтропики»", quality = "Мастер" },
+  { name = "«Убийца Боли»", quality = "Мастер" },
+  { name = "«Шапочка из фольги»", quality = "Мастер" },
+  { name = "«Шедевральная красота»", quality = "Новичок" },
+  { name = "«Шизоерш»", quality = "Мастер" },
+  { name = "Американский ИРП", quality = "Ветеран" },
+  { name = "Анаболик «ATLAS»", quality = "Ветеран" },
+  { name = "Анаболик «SALT»", quality = "Мастер" },
+  { name = "Анаболик «STARK»", quality = "Мастер" },
+  { name = "Аномальное шампанское", quality = "Ветеран" },
+  { name = "Аномальный мандарин", quality = "Ветеран" },
+  { name = "Армейские галеты", quality = "Новичок" },
+  { name = "Базовое вино", quality = "Новичок" },
+  { name = "Бобы «С новым счастьем!»", quality = "Новичок" },
+  { name = "Боевой горох", quality = "Новичок" },
+  { name = "Брага", quality = "Отмычка" },
+  { name = "Брусничная водка", quality = "Мастер" },
+  { name = "Бутерброд с икрой", quality = "Новичок" },
+  { name = "Бутерброд с колбасой", quality = "Новичок" },
+  { name = "Вареный тунец", quality = "Сталкер" },
+  { name = "Вино с осадком", quality = "Сталкер" },
+  { name = "Водка", quality = "Новичок" },
+  { name = "Водка «Гейзер»", quality = "Мастер" },
+  { name = "Водка «Кривой Коготь»", quality = "Ветеран" },
+  { name = "Водка «Морозная»", quality = "Мастер" },
+  { name = "Горох «Прошлогодний»", quality = "Ветеран" },
+  { name = "Гороховый суп", quality = "Мастер" },
+  { name = "Грог", quality = "Мастер" },
+  { name = "Детское шампанское", quality = "Отмычка" },
+  { name = "Дольки мандарина", quality = "Новичок" },
+  { name = "Жареное мясо кабана", quality = "Отмычка" },
+  { name = "Жареное мясо хрюши", quality = "Отмычка" },
+  { name = "Жареное мясо шавки", quality = "Отмычка" },
+  { name = "Жаркое из мутантов", quality = "Ветеран" },
+  { name = "Завтрак чемпиона", quality = "Мастер" },
+  { name = "Заливное", quality = "Мастер" },
+  { name = "Игристое шампанское", quality = "Новичок" },
+  { name = "Измененный сидр", quality = "Ветеран" },
+  { name = "Каша гороховая с мясом", quality = "Мастер" },
+  { name = "Коктейль «Незабываемый»", quality = "Мастер" },
+  { name = "Колбасная нарезка", quality = "Новичок" },
+  { name = "Консервированная фасоль", quality = "Новичок" },
+  { name = "Консервы «Псиный визг»", quality = "Новичок" },
+  { name = "Красная икра", quality = "Новичок" },
+  { name = "Кукуруза «Сладкий декабрь»", quality = "Ветеран" },
+  { name = "Кусок белого хлеба", quality = "Отмычка" },
+  { name = "Кусок черного хлеба", quality = "Отмычка" },
+  { name = "Лимон", quality = "Легенда" },
+  { name = "Мазь от ожогов", quality = "Сталкер" },
+  { name = "Макароны по-флотски", quality = "Ветеран" },
+  { name = "Мандарин", quality = "Отмычка" },
+  { name = "Морфин", quality = "Ветеран" },
+  { name = "Мякоть куборбуза", quality = "Мастер" },
+  { name = "Мякоть лимонника", quality = "Легенда" },
+  { name = "Мякоть мятноплода", quality = "Новичок" },
+  { name = "Мякоть сластены", quality = "Сталкер" },
+  { name = "Мякоть солевика", quality = "Отмычка" },
+  { name = "Мякоть спиртня", quality = "Ветеран" },
+  { name = "Мясные консервы", quality = "Новичок" },
+  { name = "Нейротоник", quality = "Ветеран" },
+  { name = "Отечественный ИРП", quality = "Мастер" },
+  { name = "Отличная тушенка", quality = "Сталкер" },
+  { name = "Паштет «Собачья радость»", quality = "Сталкер" },
+  { name = "Пломбир", quality = "Сталкер" },
+  { name = "Половинка мандарина", quality = "Новичок" },
+  { name = "Праздничный пунш", quality = "Сталкер" },
+  { name = "Протертые овощи", quality = "Отмычка" },
+  { name = "Пшенка с мясом", quality = "Ветеран" },
+  { name = "Рыбное филе", quality = "Отмычка" },
+  { name = "Рыбные консервы", quality = "Новичок" },
+  { name = "Салат «Осьминожья свежесть»", quality = "Новичок" },
+  { name = "Салат крабовый", quality = "Новичок" },
+  { name = "Салат оливье", quality = "Ветеран" },
+  { name = "Свежий мандарин", quality = "Сталкер" },
+  { name = "Сгущенка", quality = "Новичок" },
+  { name = "Силовой стимулятор", quality = "Мастер" },
+  { name = "Сильная мазь от ожогов", quality = "Мастер" },
+  { name = "Советское шампанское", quality = "Ветеран" },
+  { name = "Сок", quality = "Отмычка" },
+  { name = "Соленья", quality = "Отмычка" },
+  { name = "Солянка", quality = "Мастер" },
+  { name = "Стаканчик мороженого", quality = "Новичок" },
+  { name = "Сусло", quality = "Новичок" },
+  { name = "Тиражный ликер", quality = "Новичок" },
+  { name = "Тоник «Арни»", quality = "Сталкер" },
+  { name = "Уха из сома «Дворянская»", quality = "Мастер" },
+  { name = "Фарш из кабана", quality = "Новичок" },
+  { name = "Фарш из собаки", quality = "Новичок" },
+  { name = "Фарш из хрюши", quality = "Новичок" },
+  { name = "Фасолевый суп", quality = "Ветеран" },
+  { name = "Фасоль «Рождественская»", quality = "Сталкер" },
+  { name = "Холодец «Копытом по лицу»", quality = "Ветеран" },
+  { name = "Хорог", quality = "Мастер" },
+  { name = "Чесночный суп", quality = "Мастер" },
+  { name = "Шоколадный пломбир", quality = "Сталкер" },
+  { name = "Шпроты", quality = "Сталкер" },
+  { name = "Энергетик «Батарейка»", quality = "Ветеран" },
+  { name = "Энергетик «Жидень EXTRA»", quality = "Сталкер" },
+  { name = "Эпинефрин", quality = "Ветеран" },
+  { name = "Эскимо", quality = "Ветеран" },
+  { name = "Яблочный сидр", quality = "Сталкер" },
+]
+avatars = ["avatar_armor.webp", "avatar_hoodie.webp", "avatar_helmet.webp", "avatar_camo.webp", "avatar_jacket.webp", "avatar_sweater.webp", "avatar_gasmask.webp", "avatar_winter.webp"]
+
+[[weapons]]
+name = "6П62 «Малыш»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "9А-91"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "AA-12"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "AAC Honey Badger"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Alpine TPG-1"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "AUG A3 (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Beretta 92FS"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Beretta 93R"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Beretta ARX-160"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Beretta Mx4 Storm"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Bren"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Browning Hi-Power"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "CheyTac M200 Intervention"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Cheytac M300"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Cheytac M300 (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Chiappa Triple Crown"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Cobra Two-Tone"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Cobray Terminator"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Colt Python"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "CR-380"
+level = 15
+rarity = "Легенда"
+quality = 50
+
+[[weapons]]
+name = "CR-72"
+level = 15
+rarity = "Легенда"
+quality = 50
+
+[[weapons]]
+name = "Crye Precision SIX12"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "CZ 75 FA"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Derya MK-12 (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Derya MK-12 AS-103S"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Desert Eagle Mark VII"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Desert Eagle Mark XIX"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "DSA RPD"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "DSA-58"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "DSA-58 (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "FAL (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "FAMAS G2"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "FAMAS G2 SG"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "FG-42 «Хлыст»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "FN F2000"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "FN F2000 Tactical"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "FN FAL"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "FN Five-seveN"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "FN P90"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "FN SCAR SSR"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "FN SCAR-H"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "FN SCAR-L"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Franchi SPAS-12"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Franchi SPAS-15"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Gerber Downrange Tomahawk"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Glock 17"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Glock 18C"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Glock 18X"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Glock Feldmesser 78"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Grizzly 8.5"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "HK G36C"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "HK G3A1"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "HK MP5"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "HK MP5K"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "HK MP7A2"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "HK PSG1"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "HK UMP45"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "HK UMP9"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "HK XM8"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "HK XM8S"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "HK416"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "HK416 (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "HK417"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "HK417 (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "IMI Micro Uzi"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "IMI Mini Uzi"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "IMI Uzi"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "Ingram MAC-10"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "IWI Tavor X95"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Jagdkommando"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "K15"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "K2"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "K2C1"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Kbk wz. 88 Tantal"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "KS-1"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "KS-12 Komrad"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "L85A1"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "L86A1"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "L96A1"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "LR-300"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "LWRC M6"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "M1014"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "M1014 Breacher"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "M16A1"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "M16A2"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "M16A3"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "M1A"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "M1A FA"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "M249 SAW"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "M4 LB"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "M40A5"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "M48 Tomahawk"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "M4A1"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "M60E4"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Magpul FMG-9"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Mauser 98k"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Mauser C96"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "McMillan CS5"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "MG 3"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "MG-34"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Mk 14 EBR"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "MK47 Mutant"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Mossberg 500"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "Mossberg 590A1"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "MP-133"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "MP-153"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "MP-155 Ultima"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "MP-412"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Pancor Jackhammer"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Protecta"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "PSA 20 STR «Пульс»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "PSA PA 10 «Ритм»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "PSA PA 10 «Такт»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "PzB 38"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "QBU-191"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "QBZ-191 «Буревестник»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "SA-58 CTC"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "SCAR-H (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Scorpion EVO III"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Shorty 590"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "SIG 516"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "SIG MPX"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "SIG Sauer P320"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "SIG SG 550"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "SIG SG 550 Sniper"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "SIX12 первопроходцев Севера"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Spectre M4"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Steyr AUG 9mm"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Steyr AUG A1"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Steyr AUG A2"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Steyr AUG A3"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Steyr AUG A3 9mm XS"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Steyr Scout"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "StG-44"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "SW1911"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "TDI KRISS Vector"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Tec-DC9"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Vz.68 Škorpion"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "WA2000"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Walther MPK"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "Walther P99"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Winchester 1887"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "Winchester M70"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "X95 (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "XM8 (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "ZIVCAS Valor"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "ZIVCAS Zeus-77"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "«Highest power»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "«Большой Билл»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "«Витязь-СН»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "«Воздухан»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "«Волна»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "«Волна» (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "«Гепард»"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "«Гладиус»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "«Друг болотника»"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "«Инвертор» (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "«Катран-1»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "«Криомансер»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "«Лепесток»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "«Лягуха»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "«Мечта»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "«Огниво»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "«Пламенный привет»"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "«Пчела»"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "«Рапира»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "«Рвач»"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "«Руна» (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "«Смессон»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "«Уравнитель»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "«Флюорит»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "«Хладомет»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "«Хладорез»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "«Цунами»"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "«Эндшпиль»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "А-545"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "А-762 «Арес»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "АВТ-40"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "АЕК-919К «Каштан»"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "АЕК-965"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "АЕК-971"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "АЕК-973 «Марс»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "АК-103"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "АК-105"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "АК-12"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "АК-12 (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "АК-15"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "АК-203"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "АК-308"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "АК-308 (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "АК-74М"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "АК-9М «Койот»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "АКМ"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "АКМ «Тишина»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "АКС чистильщика"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "АКС-74"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "АКС-74У"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "АКС-9 «Горностай»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "АЛК-22 «Стрекоза»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Алюминиевая бита"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "АМ-17"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "АМБ-17"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "АН-94 «Абакан»"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "АН-94М «Абакан»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Антитеррор"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "АПС"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "АС «Вал»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "АСМ «Сервал»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Атам"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "АШ-12"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Бита с гвоздями"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "БМ-16"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "Боевой топор Русов"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Бритва"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Винтовка Гаусса"
+level = 15
+rarity = "Легенда"
+quality = 50
+
+[[weapons]]
+name = "Винтовка Мосина"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "ВСК-94"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "ВСК-94 (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "ВСС «Винторез»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ВСС-М «Винторез»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "ВССК «Выхлоп»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Детектор узкого диапазона «Белуха»"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Детектор узкого диапазона «Бурят»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Детектор узкого диапазона «Свеча»"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "Детектор узкого диапазона «Эльбрус»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Диверсионный нож"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "ДП"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Едкая пила"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ИЖ-81"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Изделие 6Х4"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "Казачья шашка"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Карабин Мосина"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "Керамбит Steel Tiger"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Керамбит из когтя"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Кислотная бритва"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Классический M9"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "КО-1"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "Костяной нож"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "КС-23"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Кувалда"
+level = 15
+rarity = "Легенда"
+quality = 50
+
+[[weapons]]
+name = "Кукри"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Кусок трубы"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "Ледоруб"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Ледяной кукри"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Ледяной ледоруб"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Мачете Survival SP8 Ontario"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Мачете «ЭМЧес»"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Мизерикорд"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Молоток"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "Монтировка"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Морозная бритва"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "МЦ-116М"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "МЦ-255"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "МЦ-558"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Мясницкий крюк"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Мясницкий нож"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Нож 6Х9"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "Нож из шипа"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Нож с обратным хватом"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "НР-43"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Обрез БМ-16"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "Обрез ТОЗ-34"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "Огнемет"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Огненная бритва"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ОТЛ-03 «Карбач»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Охотничий мачете"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Охотничий нож"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "ОЦ-04"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ОЦ-14 «Гроза»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ОЦ-14-1А «Тор»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ОЦ-14М «Разряд»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "ОЦ-14М «Ураган»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ОЦ-33 «Пернач»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "ОЦ-62"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ПБ"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "ПКП «Печенег»"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "ПМ"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "ПМ вечного новичка"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "ПММ"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Поношенная M40A5"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Поношенный Colt Python"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Поношенный HK G3A1"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Поношенный L85A1"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Поношенный L86A1"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Поношенный SIG SG 550"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Поношенный Winchester M70"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "Поношенный ПКП"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Потертый K2"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "ПП «Орех»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ПП-19 «Бизон-2-01»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ПП-19-01 «Витязь»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ПП-2000"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "ПП-91 «Кедр»"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "ППК-20"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "ППШ"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Прижигатель"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "ПТРД-М"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "ПТРД-М (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Р-92"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "РГ-6"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "РГМ-40 «Кастет»"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Ритуальный топор"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "РМО-93"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "РПГ-7"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "РПД"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "РПК"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "РПК-16"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "РПК-74"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "РПЛ-20"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Русский штык"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "РШ-12"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Сайга-12"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Сайга-12К"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Саперная лопата"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "СВ-98"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "СВД"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "СВД-М"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "СВД-С"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "СВТ-40"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "СВУ"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "СВЧ"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "СВЧ (А)"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Синобигатана"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "СКС"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "СКС-Т"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "СКТ-40"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "СН-1 «Блин»"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "СН-1у «Блинчик»"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "СН-2 «Нога»"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "СН-2у «Ножка»"
+level = 0
+rarity = "Отмычка"
+quality = 50
+
+[[weapons]]
+name = "СОК-94"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "СР-1 «Гюрза»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "СР-1-10"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "СР-2М «Вереск»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "СР-3 «Вихрь»"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "СР-3М"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Старый FN FAL"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Старый серп"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "Тактическая катана"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Тактический нож Ka-Bar BKR3"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Танто с кольцом"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Твичер"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Телескопическая дубинка"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Тесак"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Тесак военсталов"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ТКБ-0146М"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ТОЗ-34"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "ТОЗ-55"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ТОЗ-57"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "ТОЗ-84"
+level = 15
+rarity = "Мастер"
+quality = 50
+
+[[weapons]]
+name = "Топор"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "ТТ"
+level = 2
+rarity = "Новичок"
+quality = 50
+
+[[weapons]]
+name = "УВСР"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[weapons]]
+name = "Форт-12"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Шипастая дубинка"
+level = 5
+rarity = "Сталкер"
+quality = 50
+
+[[weapons]]
+name = "Штык-нож M9"
+level = 10
+rarity = "Ветеран"
+quality = 50
+
+[[suits]]
+name = "SBA TANK"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Tяжелый бронекостюм «Громила»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "«Гражданин»"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "«Долгожитель»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "«Незнакомец»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "«Полярник»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Бандитский «Крот»"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Бандитский кожак"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Бандитский костюм"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Бандитский костюм с баллонами"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Бандитский костюм с противогазом"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Бандитский плащ"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Бронекостюм «Авангард»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Бронекостюм «Алтын»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Бронекостюм «Армай»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Бронекостюм «Булат-М»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Бронекостюм «Ворса»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Бронекостюм «Гоплит»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Бронекостюм «Кварц»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Бронекостюм «КЗ-2»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Бронекостюм «КЗ-3а»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Бронекостюм «КЗ-3б»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Бронекостюм «КЗ-4»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Бронекостюм «Комбат-5М»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Бронекостюм «Ош»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Бронекостюм «Призрачный охотник»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Бронекостюм «Прометей»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Бронекостюм «Ронин»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Бронекостюм «Рысь»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Бронекостюм «Скиталец»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Бронекостюм «Скиф-2м»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Бронекостюм «Скиф-4»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Бронекостюм «Скиф-5»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Бронекостюм «Страйкер»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Бронекостюм «Храмовник»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Бронекостюм «Центурион»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Бронекостюм «Червь»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Бронескелет «Альбатрос-Перехватчик»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Бронескелет «Альбатрос-Штурмовик»"
+level = 15
+quality = "Легенда"
+
+[[suits]]
+name = "Броня репортера"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Защитный бронекостюм «Йорш»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "ЗК-1 «Отмычка»"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "ИП-4м"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "КИМ-100 «Гранат»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "КИМ-102 «Циркон»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "КИМ-105 «Топаз»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "КИМ-113 «Иолит»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "КИМ-116 «Изумруд»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "КИМ-122 «Аметист»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "КИМ-85Д"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "КИМ-99 «Янтарь»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "КИМ-99М «Малахит»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "КИМ-Х «АТЛАС»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Комбинезон «Аврора»"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Комбинезон «Ганимед»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Комбинезон «Жнец»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Комбинезон «Ковчег»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Комбинезон «Магнит»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Комбинезон «Навигатор»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Комбинезон «Орион»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Комбинезон «Пересвет»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Комбинезон «Сатурн»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Комбинезон «Тонга»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Комбинезон «Уран»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Костюм «Аврора-Б»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Костюм «Аврора» с противогазом"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Костюм «Горка-3»"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Костюм «Грибник»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Костюм «КЗ-1»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Костюм «Клептоман»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Костюм «Крот»"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Костюм «Пересмешник»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Костюм «Псарь»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Костюм «Скаут»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Костюм «Сокол»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Костюм «Траппер»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Костюм «Хулиган»"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Костюм «Штрих»"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Костюм «Экспедиция»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Костюм АО-1 «Бродяга»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Костюм АО-2 «Странник»"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Костюм АО-3 «Искатель»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Куртка"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Куртка с бронежилетом"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Лечебный «Комбат»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Маскировочный костюм"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Модная куртка"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Охотничий плащ"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Пальто со шляпой"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Плащ"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Продвинутый ОЗК"
+level = 2
+quality = "Новичок"
+
+[[suits]]
+name = "Сверхтяжелый бронекостюм «Апостол»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Сверхтяжелый бронекостюм «Вождь»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Сверхтяжелый бронекостюм «Гранит»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Сверхтяжелый бронекостюм «Рейтар»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Сталкерская кожанка"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Старый ОЗК"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Таинственный незнакомец"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Теплый свитер"
+level = 0
+quality = "Отмычка"
+
+[[suits]]
+name = "Тяжелый бронекостюм «Алтын-Т»"
+level = 5
+quality = "Сталкер"
+
+[[suits]]
+name = "Тяжелый бронекостюм «Восход»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Тяжелый бронекостюм «Идущий в метели»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Тяжелый бронекостюм «Легионер»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Тяжелый бронекостюм «Туманный охотник»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "УКАЗ «Спаннер»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "УКАЗ АО-4 «Рейдер»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "УКАЗ АО-5 «Пилигрим»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "УКАЗ АО-6 «Кочевник»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Штурмовой ПНВ"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Штурмовой ПНВ (белый)"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Штурмовой ПНВ (зеленый)"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Штурмовой ПНВ (синий)"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня JD ZIVCAS 2A"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня «Альбатрос-Лазутчик»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Экзоброня «Альбатрос-Разведчик»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Экзоброня «Антарес»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня «Гектор»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня «Гончий»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня «Гренадер»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Экзоброня «Егерь»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Экзоброня «Зверобой»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня «Каратель»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня «Крысолов»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Экзоброня «Куница»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня «Масть»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Экзоброня «Медведь»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Экзоброня «Миссионер»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня «Мул»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня «Ригель»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня «Самсон»"
+level = 10
+quality = "Ветеран"
+
+[[suits]]
+name = "Экзоброня «Следак»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня «Туз»"
+level = 15
+quality = "Мастер"
+
+[[suits]]
+name = "Экзоброня ZIVCAS M2-C"
+level = 15
+quality = "Легенда"
+
+[[suits]]
+name = "Экзоскелет «Абориген»"
+level = 10
+quality = "Ветеран"

@@ -1,0 +1,19 @@
+[[items]]
+name = "Помощь в прицеливании"
+mode = "all"
+
+[[items]]
+name = "Помощь в обнаружении"
+mode = "all"
+
+[[items]]
+name = "Подозрительные движения"
+mode = "all"
+
+[[items]]
+name = "Автоматическая стрельба"
+mode = "full"
+
+[[items]]
+name = "Невозможная реакция"
+mode = "full"

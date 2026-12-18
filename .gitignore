@@ -1,0 +1,30 @@
+# Build output
+source/src/bin/
+source/src/obj/
+dist/
+dist-*/
+ReportTrainer.exe
+WebView2Loader.dll
+ReportTrainer-release.zip
+*.pdb
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+
+# User data, settings and statistics are generated at runtime.
+# Never publish them: they contain personal paths, history and custom content.
+UserData/
+
+# Test and diagnostic artifacts
+selftest.json
+selftest.log
+hosttest.json
+hosttest.log
+startup-error.txt
+diag.txt
+
+# OS junk
+Thumbs.db
+Desktop.ini

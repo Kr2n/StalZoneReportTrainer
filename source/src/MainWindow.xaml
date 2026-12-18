@@ -1,0 +1,31 @@
+<Window x:Class="ReportTrainer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="StalZone Report Trainer"
+        Width="1300" Height="780"
+        MinWidth="900" MinHeight="540"
+        WindowStartupLocation="CenterScreen"
+        Icon="assets/ReportTrainer.ico"
+        Background="#050304"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+  <Grid x:Name="RootGrid" Background="#050304">
+    <wv2:WebView2 x:Name="WebView" />
+    <Border x:Name="Splash" Background="#050304">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="STALZONE REPORT TRAINER"
+                   FontFamily="Impact, Segoe UI"
+                   FontSize="30"
+                   Foreground="#e04351"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center" />
+        <TextBlock Text="загрузка интерфейса…"
+                   Margin="0,12,0,0"
+                   Foreground="#857e7a"
+                   FontSize="12"
+                   HorizontalAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

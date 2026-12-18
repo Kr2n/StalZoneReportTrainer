@@ -1,0 +1,23 @@
+[[items]]
+name = "FN F2000 Tactical"
+level = 12
+rarity = "Редкое"
+quality = 78
+
+[[items]]
+name = "AK-203"
+level = 10
+rarity = "Обычное"
+quality = 62
+
+[[items]]
+name = "VSS-M Vintorez"
+level = 11
+rarity = "Эпическое"
+quality = 85
+
+[[items]]
+name = "HK XM8"
+level = 9
+rarity = "Необычное"
+quality = 70

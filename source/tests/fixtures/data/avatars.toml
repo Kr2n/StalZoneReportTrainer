@@ -1,0 +1,19 @@
+[[items]]
+name = "Red plated stalker"
+colors = ["#8f1f25", "#3f3f3d"]
+image = "Avatars/avatar_red.png"
+
+[[items]]
+name = "Grey mercenary"
+colors = ["#6f7371", "#2f3334"]
+image = "Avatars/avatar_grey.png"
+
+[[items]]
+name = "Blue oathkeeper"
+colors = ["#31516b", "#3a3a38"]
+image = "Avatars/avatar_blue.png"
+
+[[items]]
+name = "Rust drifter"
+colors = ["#95613a", "#2e2c29"]
+image = "Avatars/avatar_rust.png"

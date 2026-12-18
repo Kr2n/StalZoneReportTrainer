@@ -1,0 +1,12 @@
+[opponent]
+name = "ArchiveBoss"
+faction = "Frontier"
+suit = "Ceramic Wanderer"
+suit_level = 12
+weapon = "HK XM8"
+weapon_level = 9
+container = "Lunchbox Container"
+buffs = ["Energy drink", "Painkiller", "Thermal tea", "Injector"]
+cause = "Head wound"
+avatar = { name = "Custom rust", colors = ["#9b3434", "#46413b"] }
+avatar_image = "Avatars/default_avatar.bmp"
